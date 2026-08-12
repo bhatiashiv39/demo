@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Modern Delhi cafe demo website with Supabase authentication and contact form.">
+  <title>Delhi Brew Café | Modern Café in Delhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-orb orb-one"></div>
+  <div class="bg-orb orb-two"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Delhi Brew Café home">
+      <span class="brand-cube">☕</span>
+      <span>Delhi Brew</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-ghost" id="loginBtn">Log in</button>
+      <button class="btn btn-primary" id="signupBtn">Sign up</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">☕ A modern café in Delhi</p>
+        <h1>Your everyday<br><span>coffee ritual.</span></h1>
+        <p class="hero-text">Specialty coffee, fresh bites and a relaxed Delhi atmosphere — made for conversations, work sessions and slow evenings.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-large" href="#menu">Explore menu</a>
+          <a class="btn btn-soft btn-large" href="#contact">Contact us</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>4.9★</strong><span>Guest rating</span></div>
+          <div><strong>7 AM</strong><span>Open daily</span></div>
+          <div><strong>Delhi</strong><span>Made with love</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Decorative 3D-style coffee illustration">
+        <div class="scene">
+          <div class="shadow"></div>
+          <div class="coffee-cup">
+            <div class="cup-rim"><div class="coffee"></div></div>
+            <div class="cup-body"><span>DB</span></div>
+            <div class="handle"></div>
+          </div>
+          <div class="saucer"></div>
+          <div class="steam steam-1"></div>
+          <div class="steam steam-2"></div>
+          <div class="bean bean-1"></div>
+          <div class="bean bean-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-heading">
+        <p class="eyebrow">Our favourites</p>
+        <h2>Made for your mood.</h2>
+        <p>Simple ingredients, bold flavour and café classics with a Delhi twist.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <div class="menu-icon">☕</div><span class="tag">Coffee</span>
+          <h3>Delhi Cold Brew</h3><p>Slow-steeped coffee, smooth and refreshing.</p><strong>₹220</strong>
+        </article>
+        <article class="menu-card featured">
+          <div class="menu-icon">🥐</div><span class="tag">Bestseller</span>
+          <h3>Butter Croissant</h3><p>Flaky, buttery and baked fresh every morning.</p><strong>₹180</strong>
+        </article>
+        <article class="menu-card">
+          <div class="menu-icon">🍵</div><span class="tag">Tea</span>
+          <h3>Masala Chai</h3><p>Fragrant spices and comforting Indian chai.</p><strong>₹140</strong>
+        </article>
+        <article class="menu-card">
+          <div class="menu-icon">🍰</div><span class="tag">Dessert</span>
+          <h3>Chocolate Cake</h3><p>Rich chocolate sponge with a silky ganache.</p><strong>₹240</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="about section" id="about">
+      <div class="about-card">
+        <div class="about-art"><span>दिल्ली</span><div class="mini-cup">☕</div></div>
+        <div class="about-copy">
+          <p class="eyebrow">The café story</p>
+          <h2>A little corner of Delhi, made for everyone.</h2>
+          <p>Delhi Brew Café is a demo concept designed around warm hospitality, good coffee and a clean contemporary space.</p>
+          <div class="feature-list">
+            <div><b>01</b><span>Freshly prepared food</span></div>
+            <div><b>02</b><span>Comfortable work-friendly seating</span></div>
+            <div><b>03</b><span>Fast, friendly service</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <div class="section-heading">
+        <p class="eyebrow">Get in touch</p>
+        <h2>Have a question?</h2>
+        <p>Send your query. It will be submitted directly to your Supabase backend.</p>
+      </div>
+      <div class="contact-grid">
+        <form class="contact-form glass-card" id="contactForm" novalidate>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name">
+          <small class="field-error" id="nameError"></small>
+
+          <label for="contactNumber">Contact number</label>
+          <input id="contactNumber" name="contactNumber" type="tel" autocomplete="tel" inputmode="numeric" placeholder="10-digit mobile number">
+          <small class="field-error" id="contactNumberError"></small>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+          <small class="field-error" id="emailError"></small>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" maxlength="1000" placeholder="How can we help?"></textarea>
+          <small class="field-error" id="messageError"></small>
+
+          <button class="btn btn-primary btn-large full-width" type="submit">Send query</button>
+          <p class="form-status" id="contactStatus" role="status"></p>
+        </form>
+
+        <aside class="contact-info glass-card">
+          <span class="info-badge">Visit / call</span>
+          <h3>Delhi Brew Café</h3>
+          <p>New Delhi, India</p>
+          <a href="tel:+917015554930">+91 70155 54930</a>
+          <div class="hours"><span>Mon–Sun</span><strong>7:00 AM – 11:00 PM</strong></div>
+          <div class="map-placeholder">📍 <span>Delhi<br><small>Google Maps can be embedded later.</small></span></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Delhi Brew Café</span>
+    <span>Built with HTML · CSS · JavaScript · Supabase</span>
+  </footer>
+
+  <div class="modal-backdrop" id="authModal" aria-hidden="true">
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="modal-close" id="closeAuth" aria-label="Close">×</button>
+      <div class="auth-logo">☕</div>
+      <p class="eyebrow" id="authEyebrow">Welcome back</p>
+      <h2 id="authTitle">Log in</h2>
+      <p class="auth-subtitle" id="authSubtitle">Use your email or phone number.</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-method="email" type="button">Email</button>
+        <button class="auth-tab" data-method="phone" type="button">Phone</button>
+      </div>
+
+      <form id="authForm" novalidate>
+        <label id="authLabel" for="authIdentifier">Email</label>
+        <input id="authIdentifier" type="email" placeholder="you@example.com" autocomplete="email">
+        <small class="field-error" id="authIdentifierError"></small>
+
+        <div id="passwordWrap">
+          <label for="authPassword">Password</label>
+          <input id="authPassword" type="password" placeholder="At least 6 characters" autocomplete="current-password">
+          <small class="field-error" id="authPasswordError"></small>
+        </div>
+
+        <button class="btn btn-primary btn-large full-width" type="submit" id="authSubmit">Log in</button>
+        <p class="form-status" id="authStatus" role="status"></p>
+      </form>
+
+      <button class="auth-switch" id="authSwitch" type="button">Need an account? Sign up</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
